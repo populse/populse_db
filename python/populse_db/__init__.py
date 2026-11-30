@@ -1,6 +1,7 @@
 import importlib.metadata
 import os
 import re
+import sys
 import threading
 from contextlib import contextmanager
 from urllib.parse import urlparse
@@ -11,6 +12,15 @@ try:
     )
 except importlib.metadata.PackageNotFoundError:
     __version__ = None
+
+min_version = (3, 10)
+
+if tuple(sys.version_info[:2]) < min_version:
+    raise RuntimeError(
+        "populse_db requires Python >= 3.10, "
+        f"but Python {sys.version.split()[0]} is currently being used.\n"
+        "Please upgrade your Python installation."
+    )
 
 
 class Database:
